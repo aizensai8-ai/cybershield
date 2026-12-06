@@ -3,6 +3,8 @@
 A website that runs on your laptop. You paste a link and it tells you whether the link is
 **safe**, **suspicious** or **likely phishing**, explains why, and teaches you how to spot scams yourself.
 
+Built as a team project.
+
 ## Screenshots
 
 | Check a link | Red flags in plain English |
