@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Result{% endblock %}
+{% block content %}
+{% if not r.ok %}
+  <div class="card">
+    <h2>Can't check that</h2>
+    <p>{{ r.error }}</p>
+    <a class="btn" href="{{ url_for('home') }}">Try again</a>
+  </div>
+{% else %}
+  <section class="verdict {{ r.css }}">
+    <div class="gauge" aria-label="Risk {{ r.risk }} percent">
+      <svg viewBox="0 0 120 120">
+        <circle class="track" cx="60" cy="60" r="52" fill="none" stroke-width="12"/>
+        <circle class="bar" data-risk="{{ r.risk }}" cx="60" cy="60" r="52" fill="none" stroke-width="12" stroke-linecap="round"/>
+      </svg>
+      <div class="val"><div><b>{{ r.risk }}%</b><span>risk</span></div></div>
+    </div>
+    <div>
+      <h1>{{ r.verdict }}</h1>
+      <p class="url">{{ r.url }}</p>
+      <p style="margin:0">Real owner of this link: <b>{{ r.owner }}</b>
+        {% if r.trusted %}<span class="badge safe">official site</span>{% endif %}</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>What should you do?</h2>
+    <ul class="clean">{% for a in r.advice %}<li>{{ a }}</li>{% endfor %}</ul>
+  </section>
+
+  <section class="card">
+    <h2>Read the link like an expert</h2>
+    <p class="muted">The highlighted part is the real owner. Everything else can be made up by anyone.</p>
+    <div class="anatomy">
+      {% for a in r.anatomy %}<span class="{{ 'key' if a.key }}{{ ' bad' if a.bad }}" title="{{ a.part }}">{{ a.value }}</span>{% endfor %}
+    </div>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Part</th><th>Value</th><th>What it means</th></tr>
+        {% for a in r.anatomy %}
+          <tr><td>{{ a.part }}</td><td class="url">{{ a.value }}</td><td>{{ a.role }}</td></tr>
+        {% endfor %}
+      </table>
+    </div>
+  </section>
+
+  <div class="grid two">
+    <section class="card">
+      <h2>Red flags found ({{ r.flags|length }})</h2>
+      {% if r.flags %}
+        {% for f in r.flags %}
+          <div class="flag {{ f.level }}">
+            <span class="dot"></span>
+            <div><b>{{ f.title }}</b><br><span class="muted small">{{ f.detail }}</span></div>
+            <span class="w">+{{ (f.weight * 100)|round|int }}</span>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p class="muted">None. The expert rules found nothing wrong.</p>
+      {% endif %}
+    </section>
+
+    <section class="card">
+      <h2>How the score was made</h2>
+      <div class="bars">
+        <div class="row"><span>AI model A<br><span class="muted small">Random Forest</span></span>
+          <div class="track"><div class="fill" style="width:{{ r.ml_rf }}%"></div></div><span class="v">{{ r.ml_rf }}%</span></div>
+        <div class="row"><span>AI model B<br><span class="muted small">Logistic Regression</span></span>
+          <div class="track"><div class="fill" style="width:{{ r.ml_lr }}%"></div></div><span class="v">{{ r.ml_lr }}%</span></div>
+        <div class="row"><span>Expert rules</span>
+          <div class="track"><div class="fill warn" style="width:{{ r.rule_score }}%"></div></div><span class="v">{{ r.rule_score }}%</span></div>
+        <div class="row"><b>Final risk</b>
+          <div class="track"><div class="fill {{ r.css }}" style="width:{{ r.risk }}%"></div></div><span class="v"><b>{{ r.risk }}%</b></span></div>
+      </div>
+      <p class="muted small">Below {{ safe_limit }}% = Looks safe · {{ safe_limit }}-{{ phishing_limit - 1 }}% = Suspicious ·
+        {{ phishing_limit }}%+ = Likely phishing. The AI looks only at the website name; the rules look at the whole link.</p>
+      {% if r.good %}
+        <h3 style="margin-top:14px">Good signs</h3>
+        <ul class="clean good">{% for g in r.good %}<li>✅ {{ g }}</li>{% endfor %}</ul>
+      {% endif %}
+    </section>
+  </div>
+
+  <p><a class="btn" href="{{ url_for('home') }}">Check another link</a>
+     <a class="btn ghost" href="{{ url_for('learn') }}">Learn the warning signs</a></p>
+  <p class="muted small">No tool is 100% accurate. When in doubt, don't click - type the official address yourself.</p>
+{% endif %}
+{% endblock %}

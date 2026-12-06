@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Bulk results{% endblock %}
+{% block content %}
+<h1>Checked {{ results|length }} links</h1>
+<div class="grid four">
+  <div class="card stat safe"><div class="num">{{ counts.safe }}</div><div class="lbl">looked safe</div></div>
+  <div class="card stat warn"><div class="num">{{ counts.warn }}</div><div class="lbl">suspicious</div></div>
+  <div class="card stat danger"><div class="num">{{ counts.danger }}</div><div class="lbl">likely phishing</div></div>
+  <div class="card stat"><div class="num">{{ results|length - counts.safe - counts.warn - counts.danger }}</div><div class="lbl">not valid links</div></div>
+</div>
+<section class="card table-wrap">
+  <table>
+    <tr><th>Link</th><th>Real owner</th><th>Risk</th><th>Verdict</th><th>Main reason</th></tr>
+    {% for r in results %}
+      <tr>
+        <td class="url">{{ r.url }}</td>
+        {% if r.ok %}
+          <td>{{ r.owner }}</td>
+          <td>{{ r.risk }}%</td>
+          <td><span class="badge {{ r.css }}">{{ r.verdict }}</span></td>
+          <td class="small">{{ r.flags[0].title if r.flags else ('Official site' if r.trusted else 'No red flags') }}</td>
+        {% else %}
+          <td colspan="4"><span class="badge err">Skipped</span> <span class="small muted">{{ r.error }}</span></td>
+        {% endif %}
+      </tr>
+    {% endfor %}
+  </table>
+</section>
+<p><a class="btn" href="{{ url_for('home') }}">Check more</a></p>
+{% endblock %}

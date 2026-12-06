@@ -1,0 +1,18 @@
+# Python environment and caches (anyone can rebuild them)
+.venv/
+__pycache__/
+*.pyc
+
+# Private: your own check history and quiz scores
+instance/
+tests/test.db
+
+# Too big for GitHub: download the dataset and run train.py (see README)
+data/raw/*
+!data/raw/.gitkeep
+models/*.joblib
+
+# Local tool settings and secrets
+.claude/
+.env
+.env.*

@@ -1,0 +1,149 @@
+{
+  "dataset": "PhiUSIIL Phishing URL Dataset (UCI, 2024)",
+  "rows_in_file": 235795,
+  "unique_sites_used": 219036,
+  "train_size": 176594,
+  "test_size": 42442,
+  "phishing_share": 0.3846,
+  "shortcut_rule_accuracy": 0.9896,
+  "models": {
+    "Random Forest (19 hand-made clues)": {
+      "accuracy": 0.8649,
+      "precision": 0.9261,
+      "recall": 0.6799,
+      "f1": 0.7841,
+      "roc_auc": 0.885,
+      "confusion": {
+        "tn": 26294,
+        "fp": 831,
+        "fn": 4903,
+        "tp": 10414
+      }
+    },
+    "Logistic Regression (letter patterns)": {
+      "accuracy": 0.8721,
+      "precision": 0.8961,
+      "recall": 0.7304,
+      "f1": 0.8048,
+      "roc_auc": 0.9149,
+      "confusion": {
+        "tn": 25828,
+        "fp": 1297,
+        "fn": 4130,
+        "tp": 11187
+      }
+    },
+    "CyberShield ensemble (average of both)": {
+      "accuracy": 0.8801,
+      "precision": 0.9471,
+      "recall": 0.7073,
+      "f1": 0.8098,
+      "roc_auc": 0.9158,
+      "confusion": {
+        "tn": 26520,
+        "fp": 605,
+        "fn": 4484,
+        "tp": 10833
+      }
+    }
+  },
+  "feature_importance": [
+    {
+      "feature": "tld_phish_rate",
+      "label": "How often this ending is used for phishing",
+      "importance": 0.2971
+    },
+    {
+      "feature": "num_digits",
+      "label": "Number of digits",
+      "importance": 0.0928
+    },
+    {
+      "feature": "host_length",
+      "label": "Length of the website name",
+      "importance": 0.0882
+    },
+    {
+      "feature": "digit_ratio",
+      "label": "Share of digits",
+      "importance": 0.0858
+    },
+    {
+      "feature": "num_subdomains",
+      "label": "Number of sub-parts before the real name",
+      "importance": 0.0765
+    },
+    {
+      "feature": "num_dots",
+      "label": "Number of dots",
+      "importance": 0.072
+    },
+    {
+      "feature": "host_entropy",
+      "label": "How random the letters look",
+      "importance": 0.0637
+    },
+    {
+      "feature": "is_free_hosting",
+      "label": "Free website builder",
+      "importance": 0.0525
+    },
+    {
+      "feature": "vowel_ratio",
+      "label": "Share of vowels",
+      "importance": 0.0283
+    },
+    {
+      "feature": "domain_name_length",
+      "label": "Length of the owner's name",
+      "importance": 0.0271
+    },
+    {
+      "feature": "tld_length",
+      "label": "Length of the ending (.com, .xyz...)",
+      "importance": 0.0261
+    },
+    {
+      "feature": "digit_letter_mix",
+      "label": "Digits mixed into words",
+      "importance": 0.0206
+    },
+    {
+      "feature": "longest_label",
+      "label": "Longest single part",
+      "importance": 0.0204
+    },
+    {
+      "feature": "longest_consonant_run",
+      "label": "Longest run of consonants",
+      "importance": 0.0195
+    },
+    {
+      "feature": "num_hyphens",
+      "label": "Number of hyphens (-)",
+      "importance": 0.0185
+    },
+    {
+      "feature": "suspicious_words",
+      "label": "Scary words (login, verify...)",
+      "importance": 0.0061
+    },
+    {
+      "feature": "brand_in_host_not_owner",
+      "label": "Brand name used by someone else",
+      "importance": 0.0044
+    },
+    {
+      "feature": "has_punycode",
+      "label": "Uses look-alike foreign letters",
+      "importance": 0.0002
+    },
+    {
+      "feature": "is_ip",
+      "label": "Uses a raw IP address",
+      "importance": 0.0
+    }
+  ],
+  "trained_at": "2026-12-06 13:01",
+  "training_seconds": 28.9
+}

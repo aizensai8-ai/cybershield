@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Quiz result{% endblock %}
+{% block content %}
+{% set pct = (100 * score / total)|round|int %}
+<section class="card" style="text-align:center">
+  <div class="score-big">{{ score }} / {{ total }}</div>
+  <h2 style="margin-top:10px">
+    {% if pct >= 90 %}Excellent, {{ name }}! You're a phishing expert. 🏆
+    {% elif pct >= 70 %}Good job, {{ name }}! A few things to review.
+    {% elif pct >= 50 %}Not bad, {{ name }}. Read the explanations below.
+    {% else %}Scammers would find you an easy target, {{ name }}. Let's fix that!{% endif %}
+  </h2>
+  <p class="muted">Your score: {{ pct }}%</p>
+  <p><a class="btn" href="{{ url_for('quiz') }}">Try again</a> <a class="btn ghost" href="{{ url_for('learn') }}">Read the lessons</a></p>
+</section>
+
+{% for q in review %}
+  <div class="card q">
+    <h3>{{ loop.index }}. {{ q.q }} {% if q.correct %}<span class="badge safe">Correct</span>{% else %}<span class="badge danger">{{ 'Wrong' if q.picked is not none else 'Skipped' }}</span>{% endif %}</h3>
+    {% for c in q.choices %}
+      <div class="opt {{ 'right' if loop.index0 == q.answer }}{{ ' wrong' if loop.index0 == q.picked and not q.correct }}">
+        <span>{{ '✅' if loop.index0 == q.answer else ('❌' if loop.index0 == q.picked else '▫️') }}</span>
+        <span>{{ c }}</span>
+      </div>
+    {% endfor %}
+    <p class="muted small" style="margin:6px 0 0"><b>Why:</b> {{ q.why }}</p>
+  </div>
+{% endfor %}
+{% endblock %}

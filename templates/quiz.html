@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Quiz{% endblock %}
+{% block content %}
+<h1>Can you spot the scam?</h1>
+<p class="muted">{{ questions|length }} questions. You'll see the right answers and explanations at the end.</p>
+
+<form method="post" action="{{ url_for('quiz_submit') }}" id="quiz" data-total="{{ questions|length }}">
+  <div class="progress">
+    <div class="small muted"><span id="answered">0</span> / {{ questions|length }} answered</div>
+    <div class="track"><div class="fill"></div></div>
+  </div>
+
+  <div class="card">
+    <label for="name"><b>Your name</b> <span class="muted small">(optional, for the leaderboard on this laptop)</span></label>
+    <input type="text" id="name" name="name" maxlength="40" placeholder="e.g. Sai" style="margin-top:8px">
+  </div>
+
+  {% for i, q in questions %}
+    <div class="card q">
+      <h3>{{ i + 1 }}. {{ q.q }}</h3>
+      {% for c in q.choices %}
+        <label class="opt">
+          <input type="radio" name="q{{ i }}" value="{{ loop.index0 }}">
+          <span>{{ c }}</span>
+        </label>
+      {% endfor %}
+    </div>
+  {% endfor %}
+  <button class="btn" type="submit">Submit answers</button>
+</form>
+{% endblock %}

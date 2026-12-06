@@ -1,0 +1,9 @@
+Fonts used by CyberShield (Latin subset, variable weight 400-700), downloaded once from Google Fonts on 2026-12-06.
+
+- Fraunces.woff2 - Fraunces by Undercase Type (Phaedra Charles, Flavia Zimbardi)
+- Inter.woff2    - Inter by Rasmus Andersson
+
+Both are licensed under the SIL Open Font License, Version 1.1:
+https://openfontlicense.org
+They may be used, shared and bundled with software for free.
+The site loads them from this folder, so it works fully offline.

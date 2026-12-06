@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}Learn{% endblock %}
+{% block content %}
+<h1>Cybersecurity awareness</h1>
+<p class="muted">Phishing is when a scammer pretends to be someone you trust (bank, company, friend) to steal your
+  password, OTP or money. Most attacks start with a link. These lessons take 5 minutes.</p>
+
+<section class="card lesson">
+  <h3><span class="icon">🔍</span> Lesson 1 - Find the real owner of any link</h3>
+  <p>Look at the part <b>between <code>://</code> and the first single <code>/</code></b>. Read it <b>from the right</b>.
+    The last two words (three for endings like <code>.co.in</code>) are the real owner. Everything to the left can be typed by anyone.</p>
+  <div class="anatomy">
+    <span>https://</span><span>sbi.co.in.secure-login.</span><span class="key">verify-account.xyz</span><span>/kyc/update</span>
+  </div>
+  <p>This link mentions <i>sbi.co.in</i>, but the real owner is <b>verify-account.xyz</b>. That is a scam.</p>
+  <div class="compare">
+    <div class="real"><b>Real</b><br><code>https://www.onlinesbi.sbi/</code><br><code>https://www.irctc.co.in/</code><br><code>https://accounts.google.com/</code></div>
+    <div class="fake"><b>Fake</b><br><code>https://onlinesbi.sbi.kyc-help.in/</code><br><code>http://irctc-refund.online/</code><br><code>https://accounts.google.com.login.top/</code></div>
+  </div>
+</section>
+
+<section class="card lesson">
+  <h3><span class="icon">🔤</span> Lesson 2 - Spelling tricks (typosquatting)</h3>
+  <ul class="clean">
+    <li><b>Swapped look-alike characters:</b> <code>paypa1.com</code> (number 1), <code>g00gle.com</code> (zeros), <code>rnicrosoft.com</code> (r+n looks like m).</li>
+    <li><b>One letter off:</b> <code>facebok.com</code>, <code>amazom.in</code>, <code>flipkartt.com</code>.</li>
+    <li><b>Foreign letters:</b> <code>аpple.com</code> with a Russian "а" looks exactly the same. Browsers may show it as <code>xn--pple-43d.com</code>.</li>
+    <li><b>Extra words:</b> <code>hdfc-netbanking-alert.com</code>, <code>instagram-verify-badge.com</code>. Brands don't add words like this.</li>
+  </ul>
+</section>
+
+<section class="card lesson">
+  <h3><span class="icon">🔒</span> Lesson 3 - The padlock myth</h3>
+  <p><code>https</code> and the padlock mean the connection is <b>encrypted</b>. They do <b>not</b> mean the site is real.
+    Free certificates mean most phishing sites now have a padlock too. Always check the owner name (Lesson 1).</p>
+</section>
+
+<div class="grid two">
+  <section class="card lesson">
+    <h3><span class="icon">💸</span> UPI &amp; payment scams</h3>
+    <ul class="clean">
+      <li>You <b>never</b> need your UPI PIN to <b>receive</b> money.</li>
+      <li>"Scan this QR to get your refund" = you are sending money.</li>
+      <li>Fake QR stickers on shops and parking meters ("quishing").</li>
+      <li>"Sent by mistake, please return" - check your bank app first, not the SMS.</li>
+    </ul>
+  </section>
+  <section class="card lesson">
+    <h3><span class="icon">📞</span> OTP &amp; call scams (vishing)</h3>
+    <ul class="clean">
+      <li>No bank, courier, police or company asks for OTP. Ever.</li>
+      <li>"Your account will be blocked today" - urgency is the trick.</li>
+      <li>"Digital arrest" video calls are fake. Police don't arrest on video.</li>
+      <li>Hang up and call the number printed on your card or official site.</li>
+    </ul>
+  </section>
+  <section class="card lesson">
+    <h3><span class="icon">📱</span> Fake apps (.apk files)</h3>
+    <ul class="clean">
+      <li>Links ending in <code>.apk</code> install apps outside the Play Store.</li>
+      <li>Fake "KYC update", "electricity bill", "wedding invite" apps read your SMS and steal OTPs.</li>
+      <li>Install apps only from Play Store / App Store.</li>
+      <li>Never give an app "screen sharing" or "SMS" permission without a clear reason.</li>
+    </ul>
+  </section>
+  <section class="card lesson">
+    <h3><span class="icon">🎯</span> Spear phishing &amp; email</h3>
+    <ul class="clean">
+      <li>Targeted messages use your real name, college or company.</li>
+      <li>Check the sender's email domain, not just the display name.</li>
+      <li>Unexpected attachments (invoice.zip, salary.html) are red flags.</li>
+      <li>Too good to be true? Free iPhone, job with ₹50,000/week, lottery - it's a scam.</li>
+    </ul>
+  </section>
+</div>
+
+<section class="card lesson">
+  <h3><span class="icon">🛡️</span> 5 habits that stop most attacks</h3>
+  <div class="grid three">
+    <div><b>1. Pause</b><p class="muted small">Urgency is the scammer's weapon. Take 30 seconds.</p></div>
+    <div><b>2. Type it yourself</b><p class="muted small">Open your bank's site or app directly, not from a link.</p></div>
+    <div><b>3. Turn on 2FA</b><p class="muted small">A second code protects you even if your password leaks.</p></div>
+    <div><b>4. Unique passwords</b><p class="muted small">Use a password manager or long passphrases. Never reuse.</p></div>
+    <div><b>5. Update</b><p class="muted small">Keep phone, browser and apps updated - updates fix security holes.</p></div>
+    <div><b>6. Check here</b><p class="muted small">Not sure? Paste the link into CyberShield first.</p></div>
+  </div>
+</section>
+
+<section class="card callout danger">
+  <h3>🚨 Got scammed? Act in the first hour</h3>
+  <ul class="clean">
+    <li>Call <b>1930</b> (National Cyber Crime Helpline) or report at <b>cybercrime.gov.in</b>.</li>
+    <li>Call your bank to block the card / UPI and freeze transactions.</li>
+    <li>Change the password of the hacked account and turn on 2FA.</li>
+    <li>Keep screenshots of messages, links and transaction IDs as evidence.</li>
+  </ul>
+</section>
+
+<p><a class="btn" href="{{ url_for('quiz') }}">Take the quiz →</a></p>
+{% endblock %}

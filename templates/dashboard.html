@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>Dashboard</h1>
+<p class="muted">Everything here is stored only on this laptop (instance/cybershield.db).</p>
+
+{% set s = stats %}
+{% set safe = s.by_verdict.get('Looks safe', 0) %}
+{% set warn = s.by_verdict.get('Suspicious', 0) %}
+{% set bad = s.by_verdict.get('Likely phishing', 0) %}
+<section class="grid four">
+  <div class="card stat"><div class="num">{{ s.total }}</div><div class="lbl">links checked</div></div>
+  <div class="card stat danger"><div class="num">{{ bad }}</div><div class="lbl">phishing caught</div></div>
+  <div class="card stat"><div class="num">{{ s.quiz_count }}</div><div class="lbl">quiz attempts</div></div>
+  <div class="card stat"><div class="num">{{ s.quiz_avg }}%</div><div class="lbl">average quiz score</div></div>
+</section>
+
+<div class="grid two">
+  <section class="card">
+    <h2>Verdicts</h2>
+    {% if s.total %}
+      <div class="split" role="img" aria-label="{{ safe }} safe, {{ warn }} suspicious, {{ bad }} phishing">
+        <div class="safe" style="width:{{ 100 * safe / s.total }}%"></div>
+        <div class="warn" style="width:{{ 100 * warn / s.total }}%"></div>
+        <div class="danger" style="width:{{ 100 * bad / s.total }}%"></div>
+      </div>
+      <p class="small"><span class="badge safe">Safe {{ safe }}</span> <span class="badge warn">Suspicious {{ warn }}</span> <span class="badge danger">Phishing {{ bad }}</span></p>
+    {% else %}
+      <p class="muted">No links checked yet. <a href="{{ url_for('home') }}">Check one</a>.</p>
+    {% endif %}
+  </section>
+  <section class="card">
+    <h2>Quiz leaderboard</h2>
+    {% if s.quiz_top %}
+      <table>
+        <tr><th>#</th><th>Name</th><th>Score</th><th>When</th></tr>
+        {% for q in s.quiz_top %}<tr><td>{{ loop.index }}</td><td>{{ q.name }}</td><td>{{ q.score }}/{{ q.total }}</td><td class="small muted">{{ q.created_at }}</td></tr>{% endfor %}
+      </table>
+    {% else %}<p class="muted">No quiz attempts yet. <a href="{{ url_for('quiz') }}">Take the quiz</a>.</p>{% endif %}
+  </section>
+</div>
+
+<section class="card">
+  <h2>Recent checks</h2>
+  <p class="muted small">Links are shown as plain text on purpose, so nobody clicks a dangerous one by mistake.</p>
+  {% if s.recent %}
+  <div class="table-wrap">
+    <table>
+      <tr><th>Link</th><th>Owner</th><th>Risk</th><th>Verdict</th><th>When</th></tr>
+      {% for c in s.recent %}
+        <tr><td class="url">{{ c.url }}</td><td>{{ c.owner }}</td><td>{{ c.risk }}%</td>
+          <td><span class="badge {{ 'safe' if c.verdict == 'Looks safe' else 'warn' if c.verdict == 'Suspicious' else 'danger' }}">{{ c.verdict }}</span></td>
+          <td class="small muted">{{ c.created_at }}</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+  {% else %}<p class="muted">Nothing yet.</p>{% endif %}
+</section>
+
+{% if m %}
+<section class="card">
+  <h2>Model report card</h2>
+  <p class="muted">Tested on {{ "{:,}".format(m.test_size) }} websites the models had never seen. Full details on <a href="{{ url_for('how') }}">How it works</a>.</p>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Model</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th><th>AUC</th></tr>
+      {% for name, x in m.models.items() %}
+        <tr><td>{{ name }}</td><td>{{ "%.1f"|format(x.accuracy*100) }}%</td><td>{{ "%.1f"|format(x.precision*100) }}%</td>
+          <td>{{ "%.1f"|format(x.recall*100) }}%</td><td>{{ "%.1f"|format(x.f1*100) }}%</td><td>{{ "%.3f"|format(x.roc_auc) }}</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+</section>
+{% endif %}
+
+<form method="post" action="{{ url_for('clear') }}" onsubmit="return confirm('Delete all check history and quiz scores on this laptop?')">
+  <button class="btn ghost" type="submit">Clear history</button>
+</form>
+{% endblock %}
