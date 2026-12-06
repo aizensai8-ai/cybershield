@@ -175,10 +175,3 @@ The browser opens by itself at http://127.0.0.1:5000. Press Ctrl+C in that windo
 6. **Quiz** → answer 2–3 questions → show explanations.
 7. **How it works** → shortcut trap, results table, confusion matrix, top clues.
 8. **Dashboard** → history and leaderboard.
-
-## 9. Suggested split for the 4 team members
-
-- **Member 1:** Problem, dataset, cleaning, the shortcut trap (Parts B, C)
-- **Member 2:** Features and the two AI models, results (Parts D, E, F, section 4)
-- **Member 3:** Expert rules and combining the score (Parts A, G, H)
-- **Member 4:** Website, database, awareness lessons and quiz, testing (Parts I, J, K, L)
