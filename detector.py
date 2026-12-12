@@ -210,7 +210,10 @@ def analyze(url):
         return {"ok": False, "error": "Please paste a link to check."}
     if len(url) > 2000:
         return {"ok": False, "error": "That link is too long (over 2000 characters)."}
-    p = split_url(url)
+    try:
+        p = split_url(url)
+    except ValueError:
+        return {"ok": False, "error": "That doesn't look like a web address. Example: https://example.com/login"}
     if not p["plain_host"] or "." not in p["plain_host"] and not is_ip(p["plain_host"]):
         return {"ok": False, "error": "That doesn't look like a web address. Example: https://example.com/login"}
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="referrer" content="no-referrer">
+  <meta name="referrer" content="same-origin">
   <title>{% block title %}CyberShield{% endblock %} · CyberShield</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%233F4FD8' d='M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5z'/%3E%3Cpath fill='white' d='m10.5 15.5-3-3 1.4-1.4 1.6 1.6 4.6-4.6 1.4 1.4z'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
@@ -22,9 +22,13 @@
         <a href="{{ url_for('quiz') }}" class="{{ 'active' if ep in ('quiz','quiz_submit') }}">Quiz</a>
         <a href="{{ url_for('dashboard') }}" class="{{ 'active' if ep == 'dashboard' }}">Dashboard</a>
         <a href="{{ url_for('how') }}" class="{{ 'active' if ep == 'how' }}">How it works</a>
+        <a href="{{ url_for('ask_page') }}" class="{{ 'active' if ep in ('ask_page','ask_submit') }}">Ask</a>
       </nav>
     </div>
   </header>
+  {% if visitor %}
+  <div class="visitor-note">Live demo running on the CyberShield team's laptop. Links you check are not saved.</div>
+  {% endif %}
   <main>
     <div class="wrap">
       {% block content %}{% endblock %}
@@ -32,7 +36,10 @@
   </main>
   <footer>
     <div class="wrap">
-      <p><b>Tip:</b> {{ tip }}</p>
+      <div class="foot-tip">
+        <span class="foot-buddy" aria-hidden="true">{% include "_shieldy.html" %}</span>
+        <p><b>Shieldy's tip:</b> {{ tip }}</p>
+      </div>
       <p>CyberShield - Phishing URL Detection &amp; Cybersecurity Awareness System · Mini project, Dept. of CSE.
         Runs only on this computer. Links are never opened.</p>
     </div>

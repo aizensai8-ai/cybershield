@@ -16,3 +16,8 @@ models/*.joblib
 .claude/
 .env
 .env.*
+
+# Downloaded tools (cloudflared.exe for share.ps1) and test databases
+tools/
+tests/test_sec.db
+tests/test_vis.db

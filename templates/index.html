@@ -15,6 +15,10 @@
 </section>
 
 <section class="card checker">
+  <button class="mascot-wrap" type="button" aria-label="Shieldy the mascot. Click for a safety tip.">
+    <span class="bubble" aria-live="polite">Hi, I'm Shieldy! Click me for a safety tip.</span>
+    {% include "_shieldy.html" %}
+  </button>
   <div class="tabs" role="tablist">
     <button class="tab active" type="button" data-tab="one">One link</button>
     <button class="tab" type="button" data-tab="many">Many links</button>
@@ -48,7 +52,7 @@
 
   <p class="privacy">
     <span class="dot" aria-hidden="true"></span>
-    <span><b>Private:</b> CyberShield only reads the text of the link. It never opens the website and sends nothing to the internet.</span>
+    <span><b>Private:</b> CyberShield only reads the text of the link. It never opens the website{% if visitor %}, and links you check here are never saved.{% else %} and sends nothing to the internet.{% endif %}</span>
   </p>
 </section>
 

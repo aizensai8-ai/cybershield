@@ -155,7 +155,8 @@ def split_url(url):
         host = parts.hostname or ""
         port = parts.port
     except ValueError:
-        parts = urlsplit(full.split("]")[0] if "[" in full else full)
+        # Broken brackets or port, e.g. "http://[abc". Drop the brackets and read it as plain text.
+        parts = urlsplit(full.replace("[", "").replace("]", ""))
         host, port = (parts.netloc.split("@")[-1].split(":")[0]).lower(), None
 
     host = host.lower()

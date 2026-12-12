@@ -31,6 +31,16 @@ powershell -ExecutionPolicy Bypass -File .\run.ps1
 The first time, it creates a Python environment, installs the libraries and trains the model (about 30 seconds).
 Your browser then opens at http://127.0.0.1:5000. Press `Ctrl+C` in PowerShell to stop it.
 
+### Share a public link (optional)
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\share.ps1
+```
+
+This needs `tools\cloudflared.exe` ([Cloudflare's free tunnel](https://github.com/cloudflare/cloudflared/releases),
+file `cloudflared-windows-amd64.exe`). It prints a random `https://….trycloudflare.com` link that works while the window
+is open. Visitors' checks are never saved, they can't see or clear the dashboard, and each visitor is rate-limited.
+
 ## Other commands
 
 Retrain the model (about 30 seconds):
@@ -58,7 +68,7 @@ Run the automatic tests (16 tests, they need the trained model):
 
 ## Privacy
 
-- Runs only on this laptop (`127.0.0.1`). Other devices on your Wi-Fi can't open it.
+- Runs only on this laptop (`127.0.0.1`). Other devices on your Wi-Fi can't open it, unless you run `share.ps1`.
 - It **never opens the links** it checks. It only reads the text.
 - No tracking, no outside fonts or scripts. History is stored in `instance/cybershield.db` on this laptop. You can delete it from the Dashboard.
 

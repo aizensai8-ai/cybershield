@@ -1,0 +1,282 @@
+{
+  "date": "2026-12-11",
+  "phishing_source": "OpenPhish community feed (openphish.com/feed.txt)",
+  "real_source": "Tranco top sites list (tranco-list.eu), tested as https://<site>/",
+  "left_out_because_in_training_data": {
+    "phishing": 1,
+    "real": 154
+  },
+  "phishing_tested": 299,
+  "phishing_verdicts": {
+    "Likely phishing": 290,
+    "Looks safe": 7,
+    "Suspicious": 2
+  },
+  "caught_pct": 97.0,
+  "warned_pct": 97.7,
+  "missed": 7,
+  "real_tested": 1000,
+  "real_verdicts": {
+    "Suspicious": 231,
+    "Looks safe": 679,
+    "Likely phishing": 90
+  },
+  "false_alarm_phishing_pct": 9.0,
+  "false_alarm_any_warning_pct": 32.1,
+  "real_on_official_list": 38,
+  "false_alarm_any_warning_pct_not_on_official_list": 33.3,
+  "thresholds": {
+    "safe_below": 0.35,
+    "phishing_from": 0.65
+  },
+  "seconds": 44.3,
+  "examples_missed": [
+    {
+      "url": "https://www.roblox.com.et/communities/7947109941/Theyknowland25",
+      "verdict": "Looks safe",
+      "risk": 34,
+      "ml": 38,
+      "rules": 0,
+      "owner": "roblox.com.et",
+      "trusted": false,
+      "flags": []
+    },
+    {
+      "url": "https://www.yendiband.com/wp-content/languages/gxcvola/cpfwzrt/vtgqred/ki/new.html",
+      "verdict": "Looks safe",
+      "risk": 19,
+      "ml": 22,
+      "rules": 0,
+      "owner": "yendiband.com",
+      "trusted": false,
+      "flags": []
+    },
+    {
+      "url": "https://www.roblox.com.pt/users/638006714101/profile",
+      "verdict": "Looks safe",
+      "risk": 20,
+      "ml": 22,
+      "rules": 0,
+      "owner": "roblox.com.pt",
+      "trusted": false,
+      "flags": []
+    },
+    {
+      "url": "https://actseraing.be/cz/ipc29ji77znxesfo2hsikps9/",
+      "verdict": "Looks safe",
+      "risk": 4,
+      "ml": 4,
+      "rules": 0,
+      "owner": "actseraing.be",
+      "trusted": false,
+      "flags": []
+    },
+    {
+      "url": "https://happiness.com.ar/swiss-pass/",
+      "verdict": "Looks safe",
+      "risk": 33,
+      "ml": 37,
+      "rules": 0,
+      "owner": "happiness.com.ar",
+      "trusted": false,
+      "flags": []
+    },
+    {
+      "url": "https://happiness.com.ar/swiss-pass/card.php",
+      "verdict": "Looks safe",
+      "risk": 33,
+      "ml": 37,
+      "rules": 0,
+      "owner": "happiness.com.ar",
+      "trusted": false,
+      "flags": []
+    },
+    {
+      "url": "https://www.mchughluxury.com/545445454412.html",
+      "verdict": "Looks safe",
+      "risk": 20,
+      "ml": 22,
+      "rules": 0,
+      "owner": "mchughluxury.com",
+      "trusted": false,
+      "flags": []
+    }
+  ],
+  "examples_false_alarm": [
+    {
+      "url": "https://fbcdn.net/",
+      "verdict": "Likely phishing",
+      "risk": 66,
+      "ml": 73,
+      "rules": 0,
+      "owner": "fbcdn.net",
+      "trusted": false,
+      "flags": []
+    },
+    {
+      "url": "https://googleapis.com/",
+      "verdict": "Likely phishing",
+      "risk": 85,
+      "ml": 84,
+      "rules": 40,
+      "owner": "googleapis.com",
+      "trusted": false,
+      "flags": [
+        "Mentions 'google' but is not google's official site"
+      ]
+    },
+    {
+      "url": "https://hicloudcam.com/",
+      "verdict": "Likely phishing",
+      "risk": 84,
+      "ml": 81,
+      "rules": 40,
+      "owner": "hicloudcam.com",
+      "trusted": false,
+      "flags": [
+        "Mentions 'icloud' but is not icloud's official site"
+      ]
+    },
+    {
+      "url": "https://mail.ru/",
+      "verdict": "Likely phishing",
+      "risk": 69,
+      "ml": 77,
+      "rules": 0,
+      "owner": "mail.ru",
+      "trusted": false,
+      "flags": []
+    },
+    {
+      "url": "https://googlevideo.com/",
+      "verdict": "Likely phishing",
+      "risk": 79,
+      "ml": 73,
+      "rules": 40,
+      "owner": "googlevideo.com",
+      "trusted": false,
+      "flags": [
+        "Mentions 'google' but is not google's official site"
+      ]
+    },
+    {
+      "url": "https://cloud.microsoft/",
+      "verdict": "Likely phishing",
+      "risk": 84,
+      "ml": 78,
+      "rules": 45,
+      "owner": "cloud.microsoft",
+      "trusted": false,
+      "flags": [
+        "Imitates icloud.com"
+      ]
+    },
+    {
+      "url": "https://apple-dns.net/",
+      "verdict": "Likely phishing",
+      "risk": 88,
+      "ml": 89,
+      "rules": 40,
+      "owner": "apple-dns.net",
+      "trusted": false,
+      "flags": [
+        "Mentions 'apple' but is not apple's official site"
+      ]
+    },
+    {
+      "url": "https://googleusercontent.com/",
+      "verdict": "Likely phishing",
+      "risk": 85,
+      "ml": 84,
+      "rules": 40,
+      "owner": "googleusercontent.com",
+      "trusted": false,
+      "flags": [
+        "Mentions 'google' but is not google's official site"
+      ]
+    },
+    {
+      "url": "https://googlesyndication.com/",
+      "verdict": "Likely phishing",
+      "risk": 75,
+      "ml": 64,
+      "rules": 40,
+      "owner": "googlesyndication.com",
+      "trusted": false,
+      "flags": [
+        "Mentions 'google' but is not google's official site"
+      ]
+    },
+    {
+      "url": "https://googledomains.com/",
+      "verdict": "Likely phishing",
+      "risk": 82,
+      "ml": 77,
+      "rules": 40,
+      "owner": "googledomains.com",
+      "trusted": false,
+      "flags": [
+        "Mentions 'google' but is not google's official site"
+      ]
+    },
+    {
+      "url": "https://windowsupdate.com/",
+      "verdict": "Likely phishing",
+      "risk": 70,
+      "ml": 75,
+      "rules": 8,
+      "owner": "windowsupdate.com",
+      "trusted": false,
+      "flags": [
+        "Pressure words: update"
+      ]
+    },
+    {
+      "url": "https://amazonvideo.com/",
+      "verdict": "Likely phishing",
+      "risk": 73,
+      "ml": 62,
+      "rules": 40,
+      "owner": "amazonvideo.com",
+      "trusted": false,
+      "flags": [
+        "Mentions 'amazon' but is not amazon's official site"
+      ]
+    },
+    {
+      "url": "https://cdninstagram.com/",
+      "verdict": "Likely phishing",
+      "risk": 78,
+      "ml": 70,
+      "rules": 40,
+      "owner": "cdninstagram.com",
+      "trusted": false,
+      "flags": [
+        "Mentions 'instagram' but is not instagram's official site"
+      ]
+    },
+    {
+      "url": "https://workers.dev/",
+      "verdict": "Likely phishing",
+      "risk": 81,
+      "ml": 81,
+      "rules": 28,
+      "owner": "workers.dev",
+      "trusted": false,
+      "flags": [
+        "Ending '.dev' is popular with scammers",
+        "Built on a free website service"
+      ]
+    },
+    {
+      "url": "https://2mdn.net/",
+      "verdict": "Likely phishing",
+      "risk": 66,
+      "ml": 73,
+      "rules": 0,
+      "owner": "2mdn.net",
+      "trusted": false,
+      "flags": []
+    }
+  ]
+}

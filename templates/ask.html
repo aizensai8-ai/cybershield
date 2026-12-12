@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Ask CyberShield{% endblock %}
+{% macro bot_reply(r) %}
+  <div class="msg bot">
+    <span class="msg-av" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="var(--brand)" d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5z"/><path fill="#FFFEFC" d="m10.5 15.5-3-3 1.4-1.4 1.6 1.6 4.6-4.6 1.4 1.4z"/></svg></span>
+    <div class="msg-body">
+      {% if not r.ok %}
+        <p>{{ r.error }}</p>
+      {% elif r.found %}
+        <p class="msg-title">{{ r.title }}</p>
+        <div class="say"><span class="say-lbl">Say it like this</span>{{ r.say }}</div>
+        <div class="answer">{{ r.answer_html|safe }}</div>
+        {% for c in r.code %}
+          <div class="code-blk"><div class="code-file">{{ c.file }} · line {{ c.line }}</div><pre>{{ c.text }}</pre></div>
+        {% endfor %}
+        {% if r.page %}<p class="small"><a href="{{ url_for(r.page) }}">See it on the {{ r.page|capitalize }} page →</a></p>{% endif %}
+      {% else %}
+        <p>I don't have a checked answer for that yet. I only answer questions about <b>CyberShield</b>, so I won't guess.</p>
+        <p class="small muted">Maybe you meant one of these:</p>
+      {% endif %}
+      {% if r.ok and r.related %}
+        <div class="examples related">{% for q in r.related %}<button type="button" class="chip" data-ask="{{ q }}">{{ q }}</button>{% endfor %}</div>
+      {% endif %}
+    </div>
+  </div>
+{% endmacro %}
+{% block content %}
+<section class="ask-head">
+  <p class="eyebrow">Offline answer bot</p>
+  <h1>Ask CyberShield</h1>
+  <p class="muted">Ask anything about this project: the algorithms, the rules, the results, the code. Every answer was
+    checked against our own files, and code is shown straight from them. If it doesn't know, it says so.</p>
+  <p class="privacy"><span class="dot"></span>{% if visitor %}Answered on the CyberShield laptop. Your questions are never saved.{% else %}Works offline. Your questions are not saved or sent anywhere.{% endif %}</p>
+</section>
+
+<section class="card chat">
+  <button class="mascot-wrap" type="button" aria-label="Shieldy the mascot. Click for a safety tip.">
+    <span class="bubble" aria-live="polite">Hi, I'm Shieldy! Ask me anything about CyberShield.</span>
+    {% include "_shieldy.html" %}
+  </button>
+  <div id="chat-log" class="chat-log" aria-live="polite">
+    <div class="msg bot">
+      <span class="msg-av" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="var(--brand)" d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5z"/><path fill="#FFFEFC" d="m10.5 15.5-3-3 1.4-1.4 1.6 1.6 4.6-4.6 1.4 1.4z"/></svg></span>
+      <div class="msg-body">
+        <p>Hi! I'm <b>Ask CyberShield</b>. Try one of these, or type your own question:</p>
+        <div class="examples">{% for q in starters %}<button type="button" class="chip" data-ask="{{ q }}">{{ q }}</button>{% endfor %}</div>
+      </div>
+    </div>
+    {% if reply %}
+      <div class="msg user"><div class="msg-body">{{ reply.question or '' }}</div></div>
+      {{ bot_reply(reply) }}
+    {% endif %}
+  </div>
+  <form id="ask-form" class="input-row ask-row" method="post" action="{{ url_for('ask_submit') }}">
+    <input type="text" id="q" name="q" maxlength="300" autocomplete="off" required
+           placeholder="e.g. Which algorithm did you use?" aria-label="Your question">
+    <button class="btn" type="submit">Ask</button>
+  </form>
+</section>
+{% endblock %}

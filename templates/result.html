@@ -8,7 +8,15 @@
     <a class="btn" href="{{ url_for('home') }}">Try again</a>
   </div>
 {% else %}
-  <section class="verdict {{ r.css }}">
+  <section class="verdict {{ r.css }} has-buddy">
+    {% set say = {'safe': "Looks safe to me! Still, if in doubt, type the address yourself.",
+                  'warn': "Hmm... I'm not sure about this one. Be careful!",
+                  'danger': "Yikes! Don't open this link. It looks like a scam!"}[r.css] %}
+    <button class="mascot-wrap mood-{{ r.css }}" type="button" data-say="{{ say }}"
+            aria-label="Shieldy the mascot. Click for a safety tip.">
+      <span class="bubble" aria-live="polite">{{ say }}</span>
+      {% include "_shieldy.html" %}
+    </button>
     <div class="gauge" aria-label="Risk {{ r.risk }} percent">
       <svg viewBox="0 0 120 120">
         <circle class="track" cx="60" cy="60" r="52" fill="none" stroke-width="12"/>
