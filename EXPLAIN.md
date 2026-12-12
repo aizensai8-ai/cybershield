@@ -109,7 +109,7 @@ Link  →  Split into parts  →  AI models (website name)  +  Expert rules (who
 
 ### Part M: Ask CyberShield, the offline answer bot (`assistant.py`, `templates/ask.html`)
 - A chat page (**Ask** in the menu) where anyone can type a question about the project and get an answer in plain words.
-- It holds about 60 **checked answers** (with about 350 example questions), written from this file and the code. Each has a "Say it like this" line to say out loud.
+- It holds about 75 **checked answers** (with about 460 example questions), written from this file and the code. Each has a "Say it like this" line to say out loud.
 - **How it matches:** your question and the example questions are turned into numbers with **TF-IDF** (letter pieces and words,
   the same idea as model B), and the closest answer wins. Filler words like "what" and "is" are ignored, and short forms
   like "wt algo u used" are understood.

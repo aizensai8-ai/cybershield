@@ -758,16 +758,167 @@ KB = [
     {
         "id": "bot",
         "questions": ["how does this chat bot work", "is this ai", "does the bot hallucinate", "is this chatgpt",
-                      "how do you answer questions", "ask page"],
+                      "how do you answer questions", "ask page", "how does the ask bot understand questions",
+                      "how does ask cybershield find the answer", "cosine similarity", "how does the chatbot match questions"],
         "say": "It's an offline answer bot: it matches your question to checked answers with TF-IDF and never "
                "writes new facts, so it can't make things up.",
-        "answer": "- About 60 answers were written and checked against EXPLAIN.md and the code.\n"
+        "answer": "- About 75 answers were written and checked against EXPLAIN.md and the code.\n"
                   "- Your question is compared with example questions using **TF-IDF letter patterns**, the same "
                   "idea as our Logistic Regression model, so small typos still match.\n"
                   "- If nothing is close enough (score below 30%), it says it doesn't know.\n"
                   "- Code samples are read live from our files.\n"
                   "- No internet, no API key, nothing saved.",
         "code": [("assistant.py", "ask", None, 14)],
+    },
+    {
+        "id": "files_flow",
+        "questions": ["which file talks to which", "how do the files connect", "what does each file do",
+                      "explain the project files", "file structure", "which file does what", "main files"],
+        "say": "app.py receives the link, detector.py decides, url_tools.py splits the link, the saved model file "
+               "gives the ML score, database.py saves it, and result.html shows it.",
+        "answer": "1. **app.py**: the website. `check()` receives the link from the page.\n"
+                  "2. **detector.py**: the brain. `analyze()` makes the verdict.\n"
+                  "3. **url_tools.py**: splits the link and finds the real owner.\n"
+                  "4. **models/cybershield_model.joblib**: the 2 trained models, made once by **train.py**.\n"
+                  "5. **database.py**: saves the check in SQLite.\n"
+                  "6. **templates/result.html**: the page that shows the verdict.",
+        "code": [("app.py", "check", None, 8)],
+    },
+    {
+        "id": "http_methods",
+        "questions": ["what is get and post", "get vs post", "difference between get and post", "http methods",
+                      "what is http", "what is a request"],
+        "say": "GET asks for a page, like opening the home page. POST sends data, like submitting the link form.",
+        "answer": "- **HTTP** is how the browser and the Flask server talk.\n"
+                  "- **GET**: asks for a page (opening /, /learn, /quiz).\n"
+                  "- **POST**: sends data (the link form to /check, quiz answers, /api/check).\n"
+                  "- The server replies with an HTML page or JSON.",
+    },
+    {
+        "id": "localhost",
+        "questions": ["what is 127.0.0.1", "what is localhost", "what is port 5000", "why 127.0.0.1",
+                      "what is a port", "which address does it run on"],
+        "say": "127.0.0.1 means this computer itself, so only our laptop can open the site. 5000 is the port "
+               "number Flask listens on.",
+        "answer": "- **127.0.0.1** (localhost) = this computer. Other devices on the Wi-Fi cannot open it.\n"
+                  "- **Port 5000** = the door number Flask listens on (like a room number in a building).\n"
+                  "- So the site is at http://127.0.0.1:5000.",
+    },
+    {
+        "id": "queue",
+        "questions": ["do you use a queue", "is there a queue", "how are many requests handled",
+                      "what if two people use it at the same time", "concurrency", "threads"],
+        "say": "No queue is needed: each request is handled straight away in its own thread, and a check takes "
+               "only milliseconds.",
+        "answer": "- There is **no message queue**. Flask's server handles each request in its own thread.\n"
+                  "- A link check takes a few milliseconds, so requests never pile up.\n"
+                  "- SQLite safely handles the small number of saves.\n"
+                  "- When the site is shared, visitors are also rate-limited (20 checks a minute each).",
+    },
+    {
+        "id": "predict_proba",
+        "questions": ["what does predict_proba mean", "what is predict proba", "how does the model give a probability",
+                      "what is the probability", "what does the model output"],
+        "say": "predict_proba gives the probability, from 0 to 1, that the website is phishing.",
+        "answer": "- Each model returns two numbers: chance of *real* and chance of *phishing*. We take the second.\n"
+                  "- Example: 0.84 means the model thinks it is 84% likely to be phishing.\n"
+                  "- The two models' probabilities are averaged, then combined with the rules.",
+        "code": [("detector.py", "ml_score", None, 8)],
+    },
+    {
+        "id": "tools",
+        "questions": ["which tools did you use", "which software did you use", "which programs did you use",
+                      "which ide did you use", "which editor", "did you use ai", "did you use chatgpt or claude"],
+        "say": "Python, Flask and scikit-learn for the project, Antigravity / VS Code as the editor, and Claude, an AI "
+               "assistant, helped write the code and slides.",
+        "answer": "- **Language:** Python 3.13, plus HTML, CSS and JavaScript.\n"
+                  "- **Libraries:** Flask (website), scikit-learn (ML), pandas and NumPy (data), SQLite (database).\n"
+                  "- **Editor:** Antigravity / VS Code to open, run and test the project.\n"
+                  "- **AI help:** Claude, an AI assistant, helped write the code and the slides. The team tested "
+                  "the project and studied how every part works.",
+    },
+    {
+        "id": "sql_queries",
+        "questions": ["which sql queries do you use", "what queries are used", "show the sql", "what tables are there",
+                      "database tables", "sql commands"],
+        "say": "Two tables, checks and quiz_attempts. INSERT saves a check, SELECT with GROUP BY makes the dashboard, "
+               "and DELETE clears history.",
+        "answer": "- Tables: **checks** and **quiz_attempts**.\n"
+                  "- `INSERT INTO checks (url, owner, verdict, risk) VALUES (?, ?, ?, ?)`: save a check.\n"
+                  "- `SELECT verdict, COUNT(*) FROM checks GROUP BY verdict`: dashboard totals.\n"
+                  "- `SELECT ... ORDER BY id DESC LIMIT 15`: recent checks.\n"
+                  "- `DELETE FROM checks`: clear history.\n"
+                  "- The `?` placeholders stop SQL injection.",
+        "code": [("database.py", "stats", None, 12)],
+    },
+    {
+        "id": "model_file",
+        "questions": ["is the model loaded on every check", "how big is the model file", "where is the model saved",
+                      "what is joblib", "model file size", "how is the model saved"],
+        "say": "train.py saves both models in models/cybershield_model.joblib, about 34 MB. It is loaded once and kept "
+               "in memory, so each check takes milliseconds.",
+        "answer": "- File: `models/cybershield_model.joblib` (about 34 MB).\n"
+                  "- **joblib** saves and loads Python objects such as trained models.\n"
+                  "- `load_model()` has `@lru_cache`, so it is loaded only once and then reused.",
+        "code": [("detector.py", "load_model", None, 5)],
+    },
+    {
+        "id": "overfitting",
+        "questions": ["what is overfitting", "is your model overfitting", "how do you know it is not overfitting",
+                      "underfitting", "does the model memorise"],
+        "say": "Overfitting is when a model memorises the training data and fails on new data. We tested on 42,442 "
+               "websites it never saw, and on live links, so we know it works on new data.",
+        "answer": "- **Overfitting** = memorising instead of learning.\n"
+                  "- We test on websites from owners that were **never in training**.\n"
+                  "- Random Forest uses `min_samples_leaf=3` and Logistic Regression uses regularisation (C=4.0) "
+                  "to avoid memorising.\n"
+                  "- The live test (97% of 299 scam links) confirms it works on brand-new links.",
+    },
+    {
+        "id": "venv",
+        "questions": ["what is a virtual environment", "what is venv", "what is .venv", "why venv",
+                      "what is requirements.txt", "which libraries are installed"],
+        "say": "A virtual environment is a private folder with this project's Python libraries, so they don't clash "
+               "with other projects.",
+        "answer": "- `.venv` holds the exact libraries listed in `requirements.txt`: Flask, scikit-learn, pandas, "
+                  "NumPy and joblib.\n"
+                  "- `run.ps1` creates it the first time and starts the site with it.",
+    },
+    {
+        "id": "loc",
+        "questions": ["how many lines of code", "how big is the code", "how many files", "size of the project"],
+        "say": "About 2,000 lines of Python in the main files, plus the HTML pages, CSS and JavaScript.",
+        "answer": "- Main Python files: app.py, detector.py, url_tools.py, train.py, database.py, assistant.py.\n"
+                  "- assistant.py is the biggest because it holds all the checked answers.\n"
+                  "- Plus 10 HTML templates, one CSS file, one JavaScript file and 36 automatic tests.",
+    },
+    {
+        "id": "sandbox",
+        "questions": ["what is a sandbox", "page content check", "why not open the page", "why don't you open the link"],
+        "say": "A sandbox is a sealed safe space where a page can be opened without harming the real computer. "
+               "Checking page content there is a future step.",
+        "answer": "- Today CyberShield **never opens the link**, so malware or a fake page can't reach the user.\n"
+                  "- The downside: it can't read the page content (so hacked real sites can be missed).\n"
+                  "- Future: open pages inside a **sandbox** to look for login forms and fake logos.",
+    },
+    {
+        "id": "fonts",
+        "questions": ["which font is used", "what font is used in the presentation", "font of the website",
+                      "what colours are used", "design of the website"],
+        "say": "Headings use Fraunces, a serif font, and body text uses Inter, a sans-serif font, on both the "
+               "website and the slides.",
+        "answer": "- **Fraunces** for headings and **Inter** for body text.\n"
+                  "- The font files are stored locally in `static/fonts`, so no internet is needed.\n"
+                  "- Main colours: indigo blue, coral orange and dark navy on an off-white background.",
+    },
+    {
+        "id": "bad_input",
+        "questions": ["what happens if i type rubbish", "what if the link is invalid", "what if i enter wrong input",
+                      "empty link", "invalid url", "does it crash"],
+        "say": "It shows a friendly message like “That doesn't look like a web address”. It never crashes.",
+        "answer": "- Empty, invalid or very long links (over 2000 characters) are rejected with a clear message.\n"
+                  "- About 350 strange and hostile inputs were tested, and none of them crashes the site.",
+        "code": [("detector.py", "analyze", None, 14)],
     },
 ]
 
