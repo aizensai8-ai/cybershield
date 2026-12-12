@@ -762,7 +762,7 @@ KB = [
                       "how does ask cybershield find the answer", "cosine similarity", "how does the chatbot match questions"],
         "say": "It's an offline answer bot: it matches your question to checked answers with TF-IDF and never "
                "writes new facts, so it can't make things up.",
-        "answer": "- About 75 answers were written and checked against EXPLAIN.md and the code.\n"
+        "answer": "- About 85 answers were written and checked against EXPLAIN.md and the code.\n"
                   "- Your question is compared with example questions using **TF-IDF letter patterns**, the same "
                   "idea as our Logistic Regression model, so small typos still match.\n"
                   "- If nothing is close enough (score below 30%), it says it doesn't know.\n"
@@ -854,7 +854,8 @@ KB = [
     {
         "id": "model_file",
         "questions": ["is the model loaded on every check", "how big is the model file", "where is the model saved",
-                      "what is joblib", "model file size", "how is the model saved"],
+                      "what is joblib", "model file size", "how is the model saved",
+                      "what is lru_cache", "what is @lru_cache", "what is caching"],
         "say": "train.py saves both models in models/cybershield_model.joblib, about 34 MB. It is loaded once and kept "
                "in memory, so each check takes milliseconds.",
         "answer": "- File: `models/cybershield_model.joblib` (about 34 MB).\n"
@@ -910,6 +911,117 @@ KB = [
         "answer": "- **Fraunces** for headings and **Inter** for body text.\n"
                   "- The font files are stored locally in `static/fonts`, so no internet is needed.\n"
                   "- Main colours: indigo blue, coral orange and dark navy on an off-white background.",
+    },
+    {
+        "id": "analyze_fn",
+        "questions": ["explain the analyze function", "what does analyze do", "main function of detector",
+                      "explain detector.py", "what does detector.py do"],
+        "say": "analyze() is the main function: it checks the input, splits the link, gets the two ML scores, runs "
+               "the 18 rules, combines them into one risk score and picks the verdict.",
+        "answer": "1. Rejects empty, too long or invalid input.\n"
+                  "2. `split_url()` gives the parts and the real owner.\n"
+                  "3. `ml_score()` gives the Random Forest and Logistic Regression scores.\n"
+                  "4. `red_flags()` runs the 18 rules.\n"
+                  "5. Combines everything: `risk = 1 − (1 − 0.9 × p_ml) × (1 − rule_score)`.\n"
+                  "6. Picks Looks safe / Suspicious / Likely phishing, with advice.",
+        "code": [("detector.py", "analyze", None, 16)],
+    },
+    {
+        "id": "app_py",
+        "questions": ["what does app.py do", "explain app.py", "what is in app.py", "flask app file",
+                      "what are the routes", "list the pages in code"],
+        "say": "app.py is the website: it defines every page (route), reads the forms, calls the detector, saves "
+               "results and adds the security checks.",
+        "answer": "- Routes: `/` home, `/check`, `/bulk`, `/learn`, `/quiz`, `/dashboard`, `/how`, `/ask`, "
+                  "`/api/check`, `/api/ask`.\n"
+                  "- `security_checks()` runs before every request (address check, CSRF, visitor rate limit).\n"
+                  "- `security_headers()` adds Content-Security-Policy and other headers to every reply.",
+        "code": [("app.py", None, '@app.post("/check")', 8)],
+    },
+    {
+        "id": "flask_route",
+        "questions": ["what is @app.post", "what is @app.get", "what is a route", "what is a decorator",
+                      "what is request.form", "how does flask get the link", "how do you read the form"],
+        "say": "@app.post(\"/check\") tells Flask: when the browser sends a form to /check, run this function. "
+               "request.form reads the link the user typed.",
+        "answer": "- `@app.post(...)` / `@app.get(...)` are **decorators** that connect a web address to a Python "
+                  "function.\n"
+                  "- `request.form.get(\"url\", \"\")` reads the text box called `url` from the submitted form.\n"
+                  "- The function returns a page with `render_template(...)`.",
+        "code": [("app.py", None, '@app.post("/check")', 8)],
+    },
+    {
+        "id": "templates",
+        "questions": ["what is render_template", "what is jinja", "what are templates", "how are html pages made",
+                      "how does the result page show the verdict", "what is {{ }} in html"],
+        "say": "render_template fills an HTML page with our data. Jinja is the template language: {{ r.verdict }} is "
+               "replaced with the real verdict, and it escapes text so nobody can inject code.",
+        "answer": "- Pages live in `templates/` (index.html, result.html, quiz.html …).\n"
+                  "- `render_template(\"result.html\", r=result)` sends the result to the page.\n"
+                  "- In result.html, `{{ r.verdict }}` and `{{ r.risk }}` show the verdict and risk.\n"
+                  "- Jinja escapes everything automatically, which blocks HTML injection.",
+        "code": [("templates/result.html", None, "{{ r.verdict }}", 1), ("app.py", None, '@app.post("/check")', 8)],
+    },
+    {
+        "id": "np_prod",
+        "questions": ["what is np.prod", "what is numpy prod", "explain the rule_score code",
+                      "how are rule weights combined", "explain line 227", "explain the risk code"],
+        "say": "np.prod multiplies a list of numbers. We multiply (1 − weight) of every red flag, so each flag adds "
+               "risk but the score never goes above 100%.",
+        "answer": "- Example: two flags with weights 0.40 and 0.20 → 1 − (0.60 × 0.80) = **0.52**.\n"
+                  "- Then the model and the rules are combined the same way: "
+                  "`risk = 1 − (1 − 0.9 × p_ml) × (1 − rule_score)`.",
+        "code": [("detector.py", "analyze", "# Each red flag adds risk", 4)],
+    },
+    {
+        "id": "rf_params",
+        "questions": ["what is min_samples_leaf", "what is random_state", "what is random_state 42", "what is n_jobs",
+                      "random forest parameters", "why min samples leaf 3"],
+        "say": "n_estimators=120 is the number of trees, min_samples_leaf=3 stops trees from memorising single "
+               "examples, n_jobs=-1 uses all CPU cores, and random_state=42 makes results repeatable.",
+        "answer": "- **n_estimators=120**: 120 decision trees vote.\n"
+                  "- **min_samples_leaf=3**: every leaf must cover at least 3 websites (less overfitting).\n"
+                  "- **n_jobs=-1**: train on all CPU cores, faster.\n"
+                  "- **random_state=42**: the same random choices every run, so results can be repeated.",
+        "code": [("train.py", None, "rf = RandomForestClassifier", 3)],
+    },
+    {
+        "id": "tfidf_params",
+        "questions": ["what is char_wb", "what is ngram range", "what is ngram_range", "what is sublinear_tf",
+                      "what is max_features", "tfidf parameters", "what is max_iter"],
+        "say": "char_wb makes letter chunks inside words, ngram_range=(2, 5) means chunks of 2 to 5 letters, "
+               "max_features keeps the 150,000 most useful chunks, and sublinear_tf softens repeated chunks.",
+        "answer": "- **analyzer=\"char_wb\"**: chunks of letters, kept inside word boundaries.\n"
+                  "- **ngram_range=(2, 5)**: e.g. `pa`, `pay`, `payp`, `paypa`.\n"
+                  "- **max_features=150_000**: keep the 150,000 most common chunks.\n"
+                  "- **sublinear_tf=True**: a chunk seen 10 times doesn't count 10× as much.\n"
+                  "- **LogisticRegression(max_iter=3000, C=4.0)**: up to 3000 learning steps; C controls how "
+                  "strictly it avoids overfitting.",
+        "code": [("train.py", None, "tfidf = TfidfVectorizer", 5)],
+    },
+    {
+        "id": "fit",
+        "questions": ["what does fit mean", "what is fit", "what is fit_transform", "what is transform",
+                      "what is training in code", "how does the model learn in code"],
+        "say": "fit() is the learning step: the model looks at the training examples and their answers. "
+               "transform() turns new text into numbers using what was learned.",
+        "answer": "- `rf.fit(X_train, y_train)`: Random Forest learns from features + labels.\n"
+                  "- `tfidf.fit_transform(...)`: learns the letter chunks and converts training names to numbers.\n"
+                  "- `tfidf.transform(...)`: converts test names with the same chunks.\n"
+                  "- `predict_proba(...)`: gives the phishing probability for new websites.",
+        "code": [("train.py", None, "rf.fit(X_train, y_train)", 10)],
+    },
+    {
+        "id": "app_js",
+        "questions": ["what does app.js do", "explain the javascript", "what is in app.js", "how does shieldy work in code",
+                      "what is fetch", "how does the chat page get answers"],
+        "say": "app.js adds the interactive parts: the Many-links tab, example buttons, Shieldy's reactions and the "
+               "Ask chat, which sends the question to /api/ask with fetch() and shows the answer.",
+        "answer": "- **fetch()** sends the question to `/api/ask` as JSON and waits for the reply.\n"
+                  "- `window.shieldy.react(...)` makes Shieldy think, jump or look unsure.\n"
+                  "- Also: confirm box before clearing history, tabs on the home page, example link buttons.\n"
+                  "- The site still works without JavaScript (plain forms).",
+        "code": [("static/app.js", None, 'const res = await fetch("/api/ask"', 2)],
     },
     {
         "id": "bad_input",
